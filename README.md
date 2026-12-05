@@ -31,11 +31,11 @@ Unlike static analytical reporting projects, this project demonstrates **backend
 * **Automatic Stock Deduction (`trg_after_order_item_insert`):** Fires `AFTER INSERT` on `sales_order_items` to deduct ordered quantities from `products_inventory` and recalculate `order_total` in `sales_orders`.
 * **Threshold-Crossing Low-Stock Alerts (`trg_after_inventory_update`):** Fires `AFTER UPDATE` on `products_inventory`, logging a warning in `inventory_alerts_log` only at the exact moment `stock_on_hand` drops to or below `reorder_level` (preventing duplicate alert spam).
 
-![Supply Chain ERD](assets/inventory_alerts_log.png)
+![Inventory Alerts Log](assets/inventory_alerts_log.png)
 
 * **Price Compliance Audit Trail (`trg_before_price_update`):** Fires `BEFORE UPDATE` on `products_inventory` to record `OLD.selling_price`, `NEW.selling_price`, and the active session `USER()` whenever a product price changes.
 
-![Supply Chain ERD](assets/price_audit_log.png)
+![Price audit Log](assets/price_audit_log.png)
 
 ### 2. Atomic Stored Procedures (`03_stored_procedures.sql`)
 * **Safe Order Execution (`sp_place_customer_order`):** Wraps order header creation, line-item insertion, and inventory deduction inside an explicit `START TRANSACTION` block with `SELECT ... FOR UPDATE` row-level locking to prevent overselling under concurrent requests. If an order exceeds available stock (violating the `CHECK` constraint), `DECLARE EXIT HANDLER FOR SQLEXCEPTION` triggers an automatic `ROLLBACK`, leaving zero orphaned order headers.
