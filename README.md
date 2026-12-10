@@ -3,7 +3,7 @@
 ## Project Overview
 A normalized **3NF relational database and operational automation engine** built in **MySQL** for a B2B/B2C electronics supply chain (`supply_chain_ops_db`). 
 
-Unlike static analytical reporting projects, this project demonstrates **backend database engineering and transactional integrity (OLTP)**. All stock deductions, low-stock threshold alerts, price-change compliance logging, and atomic order rollbacks are imposed directly at the database using **Constraints, Triggers, and ACID Stored Procedures**.
+This project demonstrates **backend database engineering and transactional integrity (OLTP)**. All stock deductions, low-stock threshold alerts, price-change compliance logging, and atomic order rollbacks are imposed directly at the database using **Constraints, Triggers, and ACID Stored Procedures**.
 
 ---
 
